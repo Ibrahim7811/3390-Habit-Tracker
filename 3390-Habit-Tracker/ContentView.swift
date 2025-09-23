@@ -19,6 +19,8 @@ struct ContentView: View {
     
     private var dateFormatter: DateFormatter{
         let formatter = DateFormatter()
+        formatter.dateStyle = .medium
+        formatter.timeStyle = .short
         return formatter
     }
     var body: some View {
@@ -47,7 +49,25 @@ struct ContentView: View {
                     
                 }
             }
+            Spacer().frame(height: 20)
             
+            HStack{
+                Text("Habit:")
+                TextField("Enter Habit", text: $newHabit).textFieldStyle(RoundedBorderTextFieldStyle())
+                
+                Button("Add") {
+                    if !newHabit.isEmpty {
+                        let newEntry = Habit(habit: newHabit, date: Date())
+                        habits.append(newEntry)
+                        newHabit = ""
+                    }
+                }
+                .padding(.horizontal)
+                .padding(.vertical, 8)
+                .background(Color(.systemBlue))
+                .foregroundColor(.white)
+                .cornerRadius(8)
+            }
         }
     }
     }
