@@ -24,6 +24,30 @@ struct ContentView: View {
     var body: some View {
         VStack(spacing: 20) {
 
+            Text("Habit List") // Title of Table
+                .font(.title)
+                .bold()
+            
+            HStack {
+                Text("Habit")
+                    .bold()
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                Text("Date")
+                    .bold()
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            
+            Divider()
+            
+            ForEach(habits) { habit in
+                HStack {
+                    Text(habit.habit)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    Text(dateFormatter.string(from: habit.date))
+                    
+                }
+            }
+            
         }
     }
     }
